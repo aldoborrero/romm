@@ -160,6 +160,21 @@ def test_get_config_ships_platform_capabilities(client, access_token):
     }
 
 
+def test_get_config_dc_capabilities(client, access_token):
+    """Dreamcast (Flycast broker) must expose 9 manual slots and autosave on
+    slot 10, matching the broker's /status report, instead of the 0-slot
+    fallback that suppresses save/load in the UI."""
+    container = {"platform": "dc", "host": "http://192.168.1.10:3000"}
+    with _streaming(container):
+        r = client.get("/api/streaming/config", headers=_auth(access_token))
+    assert r.status_code == 200
+    assert r.json()["containers"][0]["capabilities"] == {
+        "max_slots": 9,
+        "has_autosave": True,
+        "autosave_slot": 10,
+    }
+
+
 # ── Claiming ──────────────────────────────────────────────────────────────────
 
 

@@ -135,6 +135,8 @@ _PLATFORM_CAPABILITIES: dict[str, PlatformCapabilities] = {
     # PCSX2 (ps2) and xemu (xbox): slots 1-9 manual, slot 10 autosave.
     "ps2": {"max_slots": 9, "has_autosave": True, "autosave_slot": 10},
     "xbox": {"max_slots": 9, "has_autosave": True, "autosave_slot": 10},
+    # Flycast (dc): slots 1-9 manual, slot 10 autosave.
+    "dc": {"max_slots": 9, "has_autosave": True, "autosave_slot": 10},
 }
 
 _NO_CAPABILITIES: PlatformCapabilities = {
